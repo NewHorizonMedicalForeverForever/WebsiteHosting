@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Horizon Medical | Revenue Cycle Specialists</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts for a more sophisticated look -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --slate: #334155;
+            --accent: #0ea5e9;
+            --gold: #b59f67;
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--slate);
+            background-color: var(--white);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+        }
+
+        /* Sophisticated Header */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo-container {
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--navy);
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 600;
+            display: block;
+        }
+
+        /* Hero Section with Parallax Feel */
+        .hero {
+            position: relative;
+            height: 90vh;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 100%),
+                        url('https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h2 {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 18px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .services {
+            padding: 120px 10%;
+            background: var(--light);
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+            max-width: 600px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 4px;
+            border-bottom: 4px solid transparent;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            border-bottom: 4px solid var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .card i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 10%;
+            text-align: center;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .contact h2 { color: var(--white); font-size: 2.5rem; margin-bottom: 20px; }
+        
+        .contact-box {
+            margin-top: 40px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: inline-block;
+        }
+
+        .contact-box a {
+            color: var(--gold);
+            font-size: 1.8rem;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            transition: color 0.3s;
+        }
+
+        .contact-box a:hover {
+            color: var(--white);
+        }
+
+        footer {
+            padding: 40px 10%;
+            background: #0a0f1a;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-content h2 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            nav { padding: 1rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <span class="logo-main">NEW HORIZON MEDICAL</span>
+            <span class="logo-sub">Full Service Billing & Revenue Cycle</span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Precision in Medical Reimbursement.</h2>
+            <p>Advancing the financial health of healthcare providers through elite-level coding, aggressive denial management, and IDR expertise.</p>
+            <a href="#contact" class="cta-btn">Consult Our Experts</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="section-header">
+            <h2>Core Competencies</h2>
+            <p>We provide a comprehensive suite of solutions designed to navigate the complexities of modern medical financial management.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <i class="fa-solid fa-microscope"></i>
+                <h3>Precision Coding</h3>
+                <p>Meticulous ICD-10 and CPT auditing to ensure compliance while capturing maximum legitimate revenue.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>IDR Expertise</h3>
+                <p>Specialized representation in Independent Dispute Resolution, leveraging deep knowledge of the No Surprises Act.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Denial Management</h3>
+                <p>A rigorous reconsideration process that transforms rejections into recovered revenue through clinical advocacy.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h3>Revenue Cycle</h3>
+                <p>Holistic oversight of the patient journey, from pre-authorization to final balance resolution.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-gem"></i>
+                <h3>Clean Claim Practice</h3>
+                <p>Implementing advanced practice management workflows to achieve industry-leading first-pass acceptance rates.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-building-columns"></i>
+                <h3>Practice Management</h3>
+                <p>Strategic consulting to align your clinical operations with optimal financial performance metrics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Secure Your Revenue Stream</h2>
+        <p>Inquiries regarding our specialized billing and IDR services can be directed to our executive team.</p>
+        <div class="contact-box">
+            <p style="margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; color: #94a3b8;">Email Correspondence</p>
+            <a href="mailto:info@newhorizonm.com">info@newhorizonm.com</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 New Horizon Medical. All rights reserved. | Excellence in Healthcare Revenue Management.</p>
+    </footer>
+
+</body>
+</html>
