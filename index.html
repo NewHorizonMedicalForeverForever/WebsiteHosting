@@ -3,18 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Horizon Medical | Revenue Cycle Specialists</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Google Fonts for a more sophisticated look -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>New Horizon Medical | Healthcare Operations & Management Talent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
-            --navy: #0f172a;
-            --slate: #334155;
-            --accent: #0ea5e9;
-            --gold: #b59f67;
-            --light: #f8fafc;
-            --white: #ffffff;
+            --bg-base: #090d16;
+            --bg-surface: #0f172a;
+            --bg-card: rgba(18, 26, 43, 0.7);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-accent: rgba(56, 189, 248, 0.25);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-cyan: #38bdf8;
+            --accent-indigo: #6366f1;
+            --accent-emerald: #10b981;
+            --glow: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
         }
 
         * {
@@ -24,286 +31,571 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.7;
-            color: var(--slate);
-            background-color: var(--white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--navy);
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
-        /* Sophisticated Header */
+        .mono {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            background: rgba(9, 13, 22, 0.85);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
         nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem 8%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid #e2e8f0;
         }
 
-        .logo-container {
-            line-height: 1.2;
-        }
-
-        .logo-main {
-            font-size: 1.6rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            color: var(--navy);
-        }
-
-        .logo-sub {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--gold);
-            font-weight: 600;
-            display: block;
-        }
-
-        /* Hero Section with Parallax Feel */
-        .hero {
-            position: relative;
-            height: 90vh;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 100%),
-                        url('https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&q=80&w=2000');
-            background-size: cover;
-            background-position: center;
+        .brand-block {
             display: flex;
             align-items: center;
-            padding: 0 10%;
-            color: var(--white);
+            gap: 0.75rem;
         }
 
-        .hero-content {
-            max-width: 700px;
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-base);
+            font-weight: 800;
+            font-size: 1rem;
         }
 
-        .hero-content h2 {
-            font-size: 4rem;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
+        .brand-text {
+            display: flex;
+            flex-direction: column;
         }
 
-        .hero-content p {
-            font-size: 1.25rem;
-            margin-bottom: 2.5rem;
-            color: #cbd5e1;
-            font-weight: 300;
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
         }
 
-        .cta-btn {
-            background-color: var(--gold);
-            color: var(--navy);
-            padding: 18px 40px;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 2px;
-            transition: all 0.4s ease;
-            display: inline-block;
+        .brand-tag {
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
+            letter-spacing: 0.12em;
+            color: var(--accent-cyan);
+            font-weight: 600;
         }
 
-        .cta-btn:hover {
-            background-color: var(--white);
-            transform: translateY(-2px);
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.75rem 1.4rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
         }
 
-        /* Features Section */
-        .services {
-            padding: 120px 10%;
-            background: var(--light);
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-base);
+        }
+
+        .btn-primary:hover {
+            background: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 7rem 2rem 5rem;
+            max-width: 1240px;
+            margin: 0 auto;
+            background: var(--glow);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 100px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid var(--border-accent);
+            font-size: 0.78rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 8px var(--accent-cyan);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.08;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Distinction Banner */
+        .positioning-strip {
+            max-width: 1240px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+        }
+
+        .strip-inner {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            display: grid;
+            grid-template-columns: 1.2fr 2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .strip-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .strip-title {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+
+        .strip-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            border-left: 2px solid var(--border-subtle);
+            padding-left: 1.5rem;
+        }
+
+        /* Section Global */
+        .section-wrapper {
+            max-width: 1240px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
         }
 
         .section-header {
-            margin-bottom: 80px;
-            max-width: 600px;
+            margin-bottom: 3.5rem;
         }
 
-        .section-header h2 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
-            position: relative;
-        }
-
-        .section-header h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: var(--gold);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
-        }
-
-        .card {
-            background: var(--white);
-            padding: 50px 40px;
-            border-radius: 4px;
-            border-bottom: 4px solid transparent;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
-        }
-
-        .card:hover {
-            border-bottom: 4px solid var(--gold);
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-        }
-
-        .card i {
-            font-size: 1.8rem;
-            color: var(--gold);
-            margin-bottom: 25px;
+        .section-header .section-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 0.75rem;
             display: block;
         }
 
-        .card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 15px;
+        .section-header h2 {
+            font-size: 2.4rem;
+            margin-bottom: 0.75rem;
         }
 
-        .card p {
-            font-size: 0.95rem;
-            color: #64748b;
+        /* 3 Delivery Tracks */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
         }
 
-        /* Contact Section */
-        .contact {
-            padding: 100px 10%;
-            text-align: center;
-            background: var(--navy);
-            color: var(--white);
+        .track-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
         }
 
-        .contact h2 { color: var(--white); font-size: 2.5rem; margin-bottom: 20px; }
-        
-        .contact-box {
-            margin-top: 40px;
-            padding: 40px;
-            border: 1px solid rgba(255,255,255,0.1);
+        .track-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .track-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
             display: inline-block;
         }
 
-        .contact-box a {
-            color: var(--gold);
-            font-size: 1.8rem;
-            text-decoration: none;
-            font-family: 'Playfair Display', serif;
-            transition: color 0.3s;
+        .track-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
         }
 
-        .contact-box a:hover {
-            color: var(--white);
+        .track-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.75rem;
         }
 
-        footer {
-            padding: 40px 10%;
-            background: #0a0f1a;
-            color: #94a3b8;
-            font-size: 0.85rem;
+        .track-pill-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 1.5rem;
+        }
+
+        .track-pill-list li {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .track-pill-list li i {
+            color: var(--accent-emerald);
+            font-size: 0.75rem;
+        }
+
+        /* Capability Matrix */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .matrix-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 1.75rem;
+            transition: background 0.3s;
+        }
+
+        .matrix-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .matrix-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .matrix-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .matrix-item p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* CTA / Contact */
+        .cta-section {
+            max-width: 1240px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.9));
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 4.5rem 3rem;
             text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .hero-content h2 { font-size: 2.5rem; }
-            .grid { grid-template-columns: 1fr; }
-            nav { padding: 1rem 5%; }
+        .cta-box h2 {
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-anchor {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-anchor:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 960px) {
+            .hero h1 { font-size: 2.75rem; }
+            .strip-inner { grid-template-columns: 1fr; }
+            .strip-desc { border-left: none; padding-left: 0; border-top: 1px solid var(--border-subtle); padding-top: 1rem; }
+            .tracks-grid, .matrix-grid { grid-template-columns: 1fr; }
+            .cta-box { padding: 3rem 1.5rem; }
+            .cta-box h2 { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo-container">
-            <span class="logo-main">NEW HORIZON MEDICAL</span>
-            <span class="logo-sub">Full Service Billing & Revenue Cycle</span>
-        </div>
-    </nav>
+    <header>
+        <nav>
+            <div class="brand-block">
+                <div class="brand-mark mono">NH</div>
+                <div class="brand-text">
+                    <span class="brand-title">New Horizon Medical</span>
+                    <span class="brand-tag">Management & Operations</span>
+                </div>
+            </div>
+            <a href="mailto:info@newhorizonm.com" class="btn btn-primary">Connect With Us</a>
+        </nav>
+    </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h2>Precision in Medical Reimbursement.</h2>
-            <p>Advancing the financial health of healthcare providers through elite-level coding, aggressive denial management, and IDR expertise.</p>
-            <a href="#contact" class="cta-btn">Consult Our Experts</a>
-        </div>
-    </section>
+    <main>
+        <section class="hero">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Practice Support & MSO Operational Infrastructure
+            </div>
+            <h1>Embedded operational talent for <span>modern medical businesses.</span></h1>
+            <p>We deploy senior administrative teams, workflow specialists, and strategic management support directly into clinical practices and Management Services Organizations.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">Schedule Advisory Call</a>
+                <a href="#tracks" class="btn btn-secondary">Explore Delivery Models</a>
+            </div>
+        </section>
 
-    <section class="services">
-        <div class="section-header">
-            <h2>Core Competencies</h2>
-            <p>We provide a comprehensive suite of solutions designed to navigate the complexities of modern medical financial management.</p>
-        </div>
+        <section class="positioning-strip">
+            <div class="strip-inner">
+                <div>
+                    <div class="strip-tag">Strategic Focus</div>
+                    <div class="strip-title">Management Partner, Not a Billing Vendor</div>
+                </div>
+                <div class="strip-desc">
+                    New Horizon Medical is a specialized 3rd-party operations partner. We embed qualified professionals and advisory support across your entire administrative infrastructure to ensure high-performance execution.
+                </div>
+            </div>
+        </section>
 
-        <div class="grid">
-            <div class="card">
-                <i class="fa-solid fa-microscope"></i>
-                <h3>Precision Coding</h3>
-                <p>Meticulous ICD-10 and CPT auditing to ensure compliance while capturing maximum legitimate revenue.</p>
+        <section class="section-wrapper" id="tracks">
+            <div class="section-header">
+                <span class="section-tag">How We Engage</span>
+                <h2>Flexible Deployment Frameworks</h2>
+                <p>Tailored operational support models built to integrate into your clinical sites or parent MSO structure.</p>
             </div>
 
-            <div class="card">
-                <i class="fa-solid fa-scale-balanced"></i>
-                <h3>IDR Expertise</h3>
-                <p>Specialized representation in Independent Dispute Resolution, leveraging deep knowledge of the No Surprises Act.</p>
+            <div class="tracks-grid">
+                <div class="track-card">
+                    <div>
+                        <span class="track-num mono">TRACK // 01</span>
+                        <h3>Embedded Personnel</h3>
+                        <p>Dedicated administrative and managerial talent integrated directly into your daily clinic workflows and team structure.</p>
+                    </div>
+                    <ul class="track-pill-list">
+                        <li><i class="fa-solid fa-check"></i> Direct PMS & EHR integration</li>
+                        <li><i class="fa-solid fa-check"></i> Clinic workflow coordination</li>
+                        <li><i class="fa-solid fa-check"></i> On-demand back-office capacity</li>
+                    </ul>
+                </div>
+
+                <div class="track-card">
+                    <div>
+                        <span class="track-num mono">TRACK // 02</span>
+                        <h3>MSO Scalability Support</h3>
+                        <p>Centralized operational infrastructure and back-office management tailored specifically for multi-site practice groups.</p>
+                    </div>
+                    <ul class="track-pill-list">
+                        <li><i class="fa-solid fa-check"></i> Multi-clinic standardization</li>
+                        <li><i class="fa-solid fa-check"></i> Centralized non-clinical workflows</li>
+                        <li><i class="fa-solid fa-check"></i> Expansion & integration readiness</li>
+                    </ul>
+                </div>
+
+                <div class="track-card">
+                    <div>
+                        <span class="track-num mono">TRACK // 03</span>
+                        <h3>Strategic Operations Advisory</h3>
+                        <p>High-level guidance from seasoned operators to optimize practice performance, governance, and business systems.</p>
+                    </div>
+                    <ul class="track-pill-list">
+                        <li><i class="fa-solid fa-check"></i> Operational bottleneck audits</li>
+                        <li><i class="fa-solid fa-check"></i> Standard Operating Procedure (SOP) design</li>
+                        <li><i class="fa-solid fa-check"></i> Management team mentorship</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-wrapper">
+            <div class="section-header">
+                <span class="section-tag">Functional Expertise</span>
+                <h2>Core Operational Competencies</h2>
+                <p>Our team brings hands-on execution power to critical non-clinical business units.</p>
             </div>
 
-            <div class="card">
-                <i class="fa-solid fa-shield-halved"></i>
-                <h3>Denial Management</h3>
-                <p>A rigorous reconsideration process that transforms rejections into recovered revenue through clinical advocacy.</p>
-            </div>
+            <div class="matrix-grid">
+                <div class="matrix-item">
+                    <div class="matrix-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    <h4>Practice Management</h4>
+                    <p>Leadership and administrative supervision to maintain patient flow, staff coordination, and facility efficiency.</p>
+                </div>
 
-            <div class="card">
-                <i class="fa-solid fa-chart-pie"></i>
-                <h3>Revenue Cycle</h3>
-                <p>Holistic oversight of the patient journey, from pre-authorization to final balance resolution.</p>
-            </div>
+                <div class="matrix-item">
+                    <div class="matrix-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <h4>MSO Back-Office Support</h4>
+                    <p>Scalable administrative engine designed to absorb administrative friction across growing multi-site platforms.</p>
+                </div>
 
-            <div class="card">
-                <i class="fa-solid fa-gem"></i>
-                <h3>Clean Claim Practice</h3>
-                <p>Implementing advanced practice management workflows to achieve industry-leading first-pass acceptance rates.</p>
-            </div>
+                <div class="matrix-item">
+                    <div class="matrix-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h4>Revenue Cycle Oversight</h4>
+                    <p>Dedicated staff focused on tracking capture integrity, front-end intake accuracy, and overall pipeline velocity.</p>
+                </div>
 
-            <div class="card">
-                <i class="fa-solid fa-building-columns"></i>
-                <h3>Practice Management</h3>
-                <p>Strategic consulting to align your clinical operations with optimal financial performance metrics.</p>
-            </div>
-        </div>
-    </section>
+                <div class="matrix-item">
+                    <div class="matrix-icon"><i class="fa-solid fa-file-medical"></i></div>
+                    <h4>Coding & Documentation</h4>
+                    <p>Auditing and documentation support specialists to ensure clinical records are precise, compliant, and defensible.</p>
+                </div>
 
-    <section class="contact" id="contact">
-        <h2>Secure Your Revenue Stream</h2>
-        <p>Inquiries regarding our specialized billing and IDR services can be directed to our executive team.</p>
-        <div class="contact-box">
-            <p style="margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; color: #94a3b8;">Email Correspondence</p>
-            <a href="mailto:info@newhorizonm.com">info@newhorizonm.com</a>
-        </div>
-    </section>
+                <div class="matrix-item">
+                    <div class="matrix-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <h4>Clean Claim Protocols</h4>
+                    <p>Rigorous pre-submission validation workflows to minimize administrative rejections and rework.</p>
+                </div>
+
+                <div class="matrix-item">
+                    <div class="matrix-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h4>Workflow Deployment</h4>
+                    <p>Staff that adopt your internal toolchains seamlessly without requiring third-party platform migrations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="contact">
+            <div class="cta-box">
+                <h2>Equip Your Business With Operational Muscle.</h2>
+                <p>Reach out to discuss your staffing requirements, practice management needs, or MSO growth trajectory.</p>
+                <a href="mailto:info@newhorizonm.com" class="contact-anchor">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>info@newhorizonm.com</span>
+                </a>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2026 New Horizon Medical. All rights reserved. | Excellence in Healthcare Revenue Management.</p>
+        <p>&copy; 2026 New Horizon Medical. All rights reserved. | Healthcare Administrative Staffing & Management Operations.</p>
     </footer>
 
 </body>
