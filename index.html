@@ -4,22 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Horizon Medical | Healthcare Operations & Management Talent</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-navy: #1b365d;
-            --secondary-navy: #0e2240;
-            --accent-blue: #2b547e;
-            --text-main: #222222;
-            --text-secondary: #4a5568;
-            --text-muted: #718096;
-            --bg-body: #ffffff;
-            --bg-subtle: #f7f9fa;
-            --bg-border: #d2d6dc;
-            --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
-            --font-sans: 'Open Sans', Arial, Helvetica, sans-serif;
+            --primary-navy: #162b48;
+            --secondary-navy: #0d1b2e;
+            --accent-slate: #486581;
+            --border-rule: #cbd5e1;
+            --text-dark: #1e293b;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --bg-canvas: #ffffff;
+            --bg-parchment: #f4f5f7;
+            --font-display: "Times New Roman", Times, Baskerville, "Playfair Display", serif;
+            --font-ui: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", Tahoma, sans-serif;
+            --font-content: Garamond, "Baskerville Old Face", "Hoefler Text", "Times New Roman", serif;
         }
 
         * {
@@ -29,33 +27,36 @@
         }
 
         body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.5;
-            font-size: 15px;
+            font-family: var(--font-content);
+            background-color: var(--bg-canvas);
+            color: var(--text-body);
+            line-height: 1.6;
+            font-size: 17px;
         }
 
-        /* Top Notification/Utility Bar */
-        .top-bar {
+        /* Top Institutional Bar */
+        .top-strip {
             background-color: var(--secondary-navy);
-            color: #d1d5db;
-            font-size: 0.8rem;
-            padding: 0.4rem 2rem;
-            border-bottom: 1px solid #111827;
+            color: #94a3b8;
+            font-family: var(--font-ui);
+            font-size: 0.75rem;
+            padding: 0.45rem 2rem;
+            border-bottom: 2px solid var(--accent-slate);
         }
 
-        .top-bar-inner {
+        .top-strip-inner {
             max-width: 1100px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.05em;
         }
 
-        /* Header */
+        /* Navigation */
         header {
             background: #ffffff;
-            border-bottom: 2px solid var(--primary-navy);
+            border-bottom: 1px solid var(--border-rule);
         }
 
         nav {
@@ -69,42 +70,57 @@
 
         .brand-block {
             display: flex;
-            align-items: baseline;
-            gap: 0.5rem;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .brand-logo-svg {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .brand-text-col {
+            display: flex;
+            flex-direction: column;
         }
 
         .brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.35rem;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
             font-weight: 700;
+            letter-spacing: 0.04em;
             color: var(--primary-navy);
             text-transform: uppercase;
-            letter-spacing: 0.03em;
         }
 
-        .brand-tag {
-            font-size: 0.75rem;
+        .brand-sub {
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
             color: var(--text-muted);
-            border-left: 1px solid var(--bg-border);
-            padding-left: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 600;
         }
 
         .btn {
             display: inline-block;
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.6rem 1.2rem;
-            border-radius: 2px;
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 0.65rem 1.4rem;
+            border-radius: 0;
             text-decoration: none;
-            text-align: center;
-            border: 1px solid transparent;
+            text-transform: uppercase;
+            transition: none;
         }
 
         .btn-primary {
             background-color: var(--primary-navy);
             color: #ffffff;
-            border-color: var(--secondary-navy);
+            border: 1px solid var(--secondary-navy);
         }
 
         .btn-primary:hover {
@@ -112,51 +128,55 @@
         }
 
         .btn-secondary {
-            background-color: var(--bg-subtle);
-            color: var(--text-main);
-            border-color: var(--bg-border);
+            background-color: #ffffff;
+            color: var(--primary-navy);
+            border: 1px solid var(--border-rule);
         }
 
         .btn-secondary:hover {
-            background-color: #e5e7eb;
+            background-color: var(--bg-parchment);
         }
 
         /* Hero */
         .hero {
-            background-color: var(--bg-subtle);
-            border-bottom: 1px solid var(--bg-border);
+            background-color: var(--bg-parchment);
+            border-bottom: 1px solid var(--border-rule);
             padding: 3.5rem 2rem;
         }
 
-        .hero-inner {
+        .hero-container {
             max-width: 1100px;
             margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
         }
 
         .hero-label {
+            font-family: var(--font-ui);
             font-size: 0.75rem;
             font-weight: 700;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
+            color: var(--accent-slate);
+            margin-bottom: 0.75rem;
+            display: block;
         }
 
         .hero h1 {
-            font-family: var(--font-serif);
-            font-size: 2.3rem;
-            line-height: 1.25;
+            font-family: var(--font-display);
+            font-size: 2.35rem;
+            line-height: 1.2;
             color: var(--primary-navy);
-            margin-bottom: 1rem;
-            max-width: 850px;
+            margin-bottom: 1.25rem;
         }
 
         .hero p {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            max-width: 720px;
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
+            font-size: 1.1rem;
+            color: var(--text-body);
+            margin-bottom: 1.75rem;
+            line-height: 1.55;
         }
 
         .hero-actions {
@@ -164,142 +184,181 @@
             gap: 0.75rem;
         }
 
+        .hero-image-frame {
+            border: 1px solid var(--border-rule);
+            background: #ffffff;
+            padding: 8px;
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image-frame svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
         /* Positioning Strip */
         .positioning-strip {
             background-color: #ffffff;
-            border-bottom: 1px solid var(--bg-border);
-            padding: 2rem;
+            border-bottom: 1px solid var(--border-rule);
+            padding: 2.25rem 2rem;
         }
 
         .strip-inner {
             max-width: 1100px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 2rem;
+            grid-template-columns: 260px 1fr;
+            gap: 2.5rem;
             align-items: center;
         }
 
         .strip-title {
-            font-family: var(--font-serif);
-            font-size: 1.15rem;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
             color: var(--primary-navy);
             font-weight: 700;
+            line-height: 1.3;
         }
 
         .strip-desc {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
+            font-size: 1rem;
+            color: var(--text-body);
             border-left: 3px solid var(--primary-navy);
-            padding-left: 1.25rem;
+            padding-left: 1.5rem;
         }
 
         /* Section Global */
         .section-wrapper {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 3.5rem 2rem;
+            padding: 4rem 2rem;
         }
 
         .section-header {
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--bg-border);
+            margin-bottom: 2.25rem;
+            border-bottom: 1px solid var(--border-rule);
             padding-bottom: 0.75rem;
         }
 
         .section-tag {
-            font-size: 0.7rem;
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--accent-blue);
-            margin-bottom: 0.25rem;
+            color: var(--accent-slate);
+            margin-bottom: 0.35rem;
             display: block;
         }
 
         .section-header h2 {
-            font-family: var(--font-serif);
-            font-size: 1.7rem;
+            font-family: var(--font-display);
+            font-size: 1.85rem;
             color: var(--primary-navy);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
 
         .section-header p {
+            font-family: var(--font-ui);
             font-size: 0.95rem;
-            color: var(--text-secondary);
+            color: var(--text-muted);
         }
 
         /* 3 Delivery Tracks */
         .tracks-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
+            gap: 1.75rem;
         }
 
         .track-card {
             background: #ffffff;
-            border: 1px solid var(--bg-border);
-            border-top: 3px solid var(--primary-navy);
-            padding: 1.5rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-rule);
+            border-top: 4px solid var(--primary-navy);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
         }
 
         .track-num {
+            font-family: var(--font-ui);
             font-size: 0.75rem;
             font-weight: 700;
+            letter-spacing: 0.08em;
             color: var(--text-muted);
             margin-bottom: 0.5rem;
             display: block;
         }
 
         .track-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.2rem;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
             color: var(--secondary-navy);
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.25;
         }
 
         .track-card p {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.25rem;
-            line-height: 1.5;
+            font-size: 0.95rem;
+            color: var(--text-body);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
         }
 
         .track-pill-list {
-            list-style-type: square;
-            list-style-position: inside;
-            border-top: 1px solid #e5e7eb;
+            list-style: none;
+            border-top: 1px solid var(--border-rule);
             padding-top: 1rem;
         }
 
         .track-pill-list li {
-            font-size: 0.82rem;
-            color: var(--text-main);
-            margin-bottom: 0.4rem;
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        /* Capability Matrix (Table Format) */
+        .track-pill-list li::before {
+            content: "▪";
+            color: var(--primary-navy);
+            font-size: 0.9rem;
+        }
+
+        /* Split Section: Table + Illustration */
+        .matrix-split-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
         .capabilities-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         .capabilities-table th {
             text-align: left;
-            background-color: var(--bg-subtle);
+            background-color: var(--bg-parchment);
             color: var(--primary-navy);
             padding: 0.75rem 1rem;
-            border: 1px solid var(--bg-border);
-            font-family: var(--font-serif);
-            font-size: 0.95rem;
+            border: 1px solid var(--border-rule);
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
 
         .capabilities-table td {
             padding: 0.85rem 1rem;
-            border: 1px solid var(--bg-border);
+            border: 1px solid var(--border-rule);
             vertical-align: top;
+            line-height: 1.45;
         }
 
         .capabilities-table tr:nth-child(even) {
@@ -307,18 +366,43 @@
         }
 
         .capabilities-table strong {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
             color: var(--primary-navy);
             display: block;
             margin-bottom: 0.2rem;
         }
 
-        /* CTA Section */
+        .side-illustration-card {
+            border: 1px solid var(--border-rule);
+            background-color: #ffffff;
+            padding: 1rem;
+        }
+
+        .side-illustration-card svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid var(--border-rule);
+            margin-bottom: 1rem;
+        }
+
+        .side-illustration-caption {
+            font-family: var(--font-ui);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            border-top: 1px solid var(--border-rule);
+            padding-top: 0.75rem;
+        }
+
+        /* CTA Box */
         .cta-section {
-            background-color: var(--bg-subtle);
-            border-top: 1px solid var(--bg-border);
-            border-bottom: 1px solid var(--bg-border);
+            background-color: var(--bg-parchment);
+            border-top: 1px solid var(--border-rule);
+            border-bottom: 1px solid var(--border-rule);
             padding: 3rem 2rem;
-            margin-top: 2rem;
+            margin-top: 1rem;
         }
 
         .cta-box {
@@ -331,125 +415,162 @@
         }
 
         .cta-box h2 {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
+            font-family: var(--font-display);
+            font-size: 1.6rem;
             color: var(--primary-navy);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
 
         .cta-box p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        .contact-anchor {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--primary-navy);
-            text-decoration: underline;
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
+            color: var(--text-body);
         }
 
         /* Footer */
         footer {
             background-color: #ffffff;
-            border-top: 1px solid var(--bg-border);
-            padding: 2rem;
-            text-align: center;
+            border-top: 1px solid var(--border-rule);
+            padding: 2.25rem 2rem;
+            font-family: var(--font-ui);
             font-size: 0.75rem;
             color: var(--text-muted);
         }
 
-        @media (max-width: 768px) {
-            .strip-inner { grid-template-columns: 1fr; }
-            .strip-desc { border-left: none; padding-left: 0; border-top: 1px solid var(--bg-border); padding-top: 1rem; }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .strip-inner { grid-template-columns: 1fr; gap: 1rem; }
+            .strip-desc { border-left: none; padding-left: 0; border-top: 1px solid var(--border-rule); padding-top: 1rem; }
             .tracks-grid { grid-template-columns: 1fr; }
+            .matrix-split-layout { grid-template-columns: 1fr; }
             .cta-box { flex-direction: column; align-items: flex-start; }
-            .capabilities-table, .capabilities-table tbody, .capabilities-table tr, .capabilities-table td {
-                display: block;
-                width: 100%;
-            }
-            .capabilities-table th { display: none; }
-            .capabilities-table td { border-bottom: none; }
-            .capabilities-table tr { border-bottom: 1px solid var(--bg-border); }
+            .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <div class="top-bar-inner">
-            <span>Healthcare Operations &amp; Administrative Management</span>
-            <span>Inquiries: info@newhorizonm.com</span>
+    <div class="top-strip">
+        <div class="top-strip-inner">
+            <span>OFFICE OF PRACTICE OPERATIONS &amp; GOVERNANCE</span>
+            <span>CONTACT: info@newhorizonm.com</span>
         </div>
     </div>
 
     <header>
         <nav>
-            <div class="brand-block">
-                <span class="brand-title">New Horizon Medical</span>
-                <span class="brand-tag">Practice Operations &amp; Management</span>
-            </div>
-            <a href="mailto:info@newhorizonm.com" class="btn btn-primary">Contact Firm</a>
+            <a href="#" class="brand-block">
+                <!-- Embedded Vector Shield Logo -->
+                <svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="#162b48"/>
+                    <path d="M50 15L80 27V52C80 70 50 85 50 85C50 85 20 70 20 52V27L50 15Z" stroke="#cbd5e1" stroke-width="3" fill="#0d1b2e"/>
+                    <path d="M43 38V62M43 38L58 62M58 38V62" stroke="#ffffff" stroke-width="4" stroke-linecap="square"/>
+                </svg>
+                <div class="brand-text-col">
+                    <span class="brand-title">New Horizon Medical</span>
+                    <span class="brand-sub">Healthcare Practice Infrastructure</span>
+                </div>
+            </a>
+            <a href="mailto:info@newhorizonm.com" class="btn btn-primary">Advisory Inquiries</a>
         </nav>
     </header>
 
     <main>
         <section class="hero">
-            <div class="hero-inner">
-                <div class="hero-label">Administrative Services &amp; Staffing</div>
-                <h1>Operational talent and managerial support for healthcare organizations.</h1>
-                <p>We provide medical practices, clinics, and Management Services Organizations (MSOs) with qualified administrative personnel, revenue cycle oversight, and operational leadership.</p>
-                <div class="hero-actions">
-                    <a href="#contact" class="btn btn-primary">Request Consultation</a>
-                    <a href="#tracks" class="btn btn-secondary">Service Lines</a>
+            <div class="hero-container">
+                <div>
+                    <span class="hero-label">Administrative Leadership &amp; Staffing</span>
+                    <h1>Administrative execution and operational oversight for clinical practices.</h1>
+                    <p>We deploy senior clinic managers, patient intake coordinators, and operational personnel directly into medical centers, specialty groups, and regional Management Services Organizations.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary">Schedule Consultation</a>
+                        <a href="#models" class="btn btn-secondary">Review Delivery Tracks</a>
+                    </div>
+                </div>
+                <div class="hero-image-frame">
+                    <!-- Embedded Vector Illustration: Clinical Governance / Facility -->
+                    <svg viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#e2e8f0;">
+                        <rect width="460" height="300" fill="#f8fafc"/>
+                        <line x1="0" y1="230" x2="460" y2="230" stroke="#cbd5e1" stroke-width="2"/>
+                        
+                        <!-- Facility Facade / Architecture -->
+                        <rect x="50" y="70" width="360" height="160" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                        <polygon points="50,70 230,25 410,70" fill="#162b48" stroke="#0d1b2e" stroke-width="2"/>
+                        
+                        <!-- Classical Columns -->
+                        <rect x="90" y="70" width="22" height="160" fill="#f1f5f9" stroke="#cbd5e1"/>
+                        <rect x="150" y="70" width="22" height="160" fill="#f1f5f9" stroke="#cbd5e1"/>
+                        <rect x="288" y="70" width="22" height="160" fill="#f1f5f9" stroke="#cbd5e1"/>
+                        <rect x="348" y="70" width="22" height="160" fill="#f1f5f9" stroke="#cbd5e1"/>
+                        
+                        <!-- Door / Arch -->
+                        <path d="M205 230 V 135 C 205 120 255 120 255 135 V 230 Z" fill="#1e293b"/>
+                        <line x1="230" y1="125" x2="230" y2="230" stroke="#cbd5e1" stroke-width="1.5"/>
+                        
+                        <!-- Pediment Crest -->
+                        <circle cx="230" cy="50" r="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M230 42 V 58 M222 50 H 238" stroke="#162b48" stroke-width="2.5"/>
+                        
+                        <!-- Standard Windows -->
+                        <rect x="117" y="105" width="28" height="42" fill="#e2e8f0" stroke="#94a3b8"/>
+                        <rect x="315" y="105" width="28" height="42" fill="#e2e8f0" stroke="#94a3b8"/>
+                    </svg>
                 </div>
             </div>
         </section>
 
         <section class="positioning-strip">
             <div class="strip-inner">
-                <div class="strip-title">Operational Partner, Not a Billing Clearinghouse</div>
+                <div class="strip-title">Management Partner, Not an Outsourced Clearinghouse</div>
                 <div class="strip-desc">
-                    New Horizon Medical is a non-clinical operations and staffing company. We supply vetted professionals and managerial advisory services directly into your existing infrastructure to maintain regulatory compliance and daily productivity.
+                    New Horizon Medical operates strictly as an embedded non-clinical staffing and practice management firm. Our staff integrate directly into your facility's daily software and administrative structure to maintain operational stability.
                 </div>
             </div>
         </section>
 
-        <section class="section-wrapper" id="tracks">
+        <section class="section-wrapper" id="models">
             <div class="section-header">
-                <span class="section-tag">Engagement Options</span>
+                <span class="section-tag">Engagement Models</span>
                 <h2>Operational Support Frameworks</h2>
-                <p>Structured arrangements designed to support private clinics, regional groups, or MSO systems.</p>
+                <p>Structured arrangements designed to support private clinics, regional groups, or MSO networks.</p>
             </div>
             <div class="tracks-grid">
                 <div class="track-card">
                     <span class="track-num">MODEL I</span>
-                    <h3>Embedded Administrative Staff</h3>
-                    <p>On-site or dedicated remote administrative personnel integrated into your clinic’s regular daily workflows.</p>
+                    <h3>Embedded Administrative Teams</h3>
+                    <p>Qualified administrative staff deployed directly into local practice operations to handle day-to-day patient coordination, intake, and scheduling.</p>
                     <ul class="track-pill-list">
-                        <li>Practice Management &amp; EHR utilization</li>
-                        <li>Front-office and back-office coordination</li>
-                        <li>Temporary and long-term staffing capacity</li>
+                        <li>Practice Management &amp; EHR usage</li>
+                        <li>Front and back-office coordination</li>
+                        <li>Standardized clinic intake flows</li>
                     </ul>
                 </div>
                 <div class="track-card">
                     <span class="track-num">MODEL II</span>
-                    <h3>MSO Shared Services Support</h3>
-                    <p>Centralized operational infrastructure support for multi-site medical groups and private equity-backed platforms.</p>
+                    <h3>MSO Shared Services Infrastructure</h3>
+                    <p>Centralized back-office management designed to handle administrative requirements across multiple clinic locations and specialties.</p>
                     <ul class="track-pill-list">
-                        <li>Multi-location practice standardization</li>
-                        <li>Centralized non-clinical operations</li>
-                        <li>Onboarding and integration workflows</li>
+                        <li>Cross-site procedure standardization</li>
+                        <li>Centralized administrative oversight</li>
+                        <li>Platform integration and onboarding</li>
                     </ul>
                 </div>
                 <div class="track-card">
                     <span class="track-num">MODEL III</span>
-                    <h3>Operational Advisory</h3>
-                    <p>Objective assessments and procedural recommendations from experienced clinic managers to resolve operational bottlenecks.</p>
+                    <h3>Operational Consulting &amp; Advisory</h3>
+                    <p>Formal operational review and workflow auditing directed by seasoned healthcare administrators to identify systemic bottlenecks.</p>
                     <ul class="track-pill-list">
-                        <li>Practice workflow efficiency audits</li>
-                        <li>Standard Operating Procedure (SOP) manuals</li>
-                        <li>Administrative supervision and governance</li>
+                        <li>Facility throughput assessments</li>
+                        <li>SOP documentation &amp; governance</li>
+                        <li>Personnel workflow auditing</li>
                     </ul>
                 </div>
             </div>
@@ -457,52 +578,79 @@
 
         <section class="section-wrapper">
             <div class="section-header">
-                <span class="section-tag">Scope of Services</span>
-                <h2>Functional Capabilities</h2>
-                <p>Key administrative and supervisory functions provided across medical group environments.</p>
+                <span class="section-tag">Capabilities</span>
+                <h2>Functional Scope &amp; Core Operations</h2>
+                <p>Non-clinical execution across key administrative workstreams.</p>
             </div>
 
-            <table class="capabilities-table">
-                <thead>
-                    <tr>
-                        <th style="width: 30%;">Operational Area</th>
-                        <th>Description of Services</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Practice Management</strong></td>
-                        <td>Supervisory personnel responsible for patient intake management, employee schedule coordination, and clinic throughput.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>MSO Back-Office Support</strong></td>
-                        <td>Shared administrative capacity structured to absorb business tasks across multi-clinic medical platforms.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Revenue Cycle Oversight</strong></td>
-                        <td>Dedicated tracking of patient encounter documentation, intake billing data entry, and procedural record flow.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Coding &amp; Documentation Review</strong></td>
-                        <td>Personnel focused on verifying clinical chart completeness, encounter validity, and compliance with documentation standards.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Claim Workflow Integrity</strong></td>
-                        <td>Pre-adjudication administrative verification to reduce submission denials, rejections, and administrative overhead.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>System Integration</strong></td>
-                        <td>Staff fully trained to operate within your established Practice Management software, EHR, and administrative toolchains.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="matrix-split-layout">
+                <table class="capabilities-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 32%;">Department</th>
+                            <th>Administrative Function</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Practice Operations</strong></td>
+                            <td>Clinic coordination, day-to-day personnel support, intake pacing, and front-desk schedule optimization.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Shared Services Support</strong></td>
+                            <td>Back-office staffing structured to relieve administrative burden across multi-site medical groups.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Documentation Integrity</strong></td>
+                            <td>Systematic review of charts, encounter notes, and verification protocols prior to downstream processing.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Billing Workflow Auditing</strong></td>
+                            <td>Administrative screening of operational handoffs to ensure accurate charge captures and reduce rework.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>System Standardization</strong></td>
+                            <td>Full adoption and standard application of your established Electronic Health Record (EHR) tools.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="side-illustration-card">
+                    <!-- Embedded Vector Graphic: Operational Auditing & Flow -->
+                    <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc;">
+                        <rect width="320" height="220" fill="#f8fafc"/>
+                        <!-- Document Base -->
+                        <rect x="40" y="30" width="130" height="160" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="60" y1="55" x2="135" y2="55" stroke="#162b48" stroke-width="3"/>
+                        <line x1="60" y1="75" x2="145" y2="75" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="60" y1="95" x2="145" y2="95" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="60" y1="115" x2="125" y2="115" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="60" y1="135" x2="140" y2="135" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="60" y1="155" x2="110" y2="155" stroke="#cbd5e1" stroke-width="2"/>
+                        
+                        <!-- Checkmarks -->
+                        <path d="M48 75 L52 79 L60 71" stroke="#486581" stroke-width="2" fill="none"/>
+                        <path d="M48 95 L52 99 L60 91" stroke="#486581" stroke-width="2" fill="none"/>
+                        <path d="M48 135 L52 139 L60 131" stroke="#486581" stroke-width="2" fill="none"/>
+
+                        <!-- Verification Seal -->
+                        <circle cx="215" cy="110" r="45" fill="#ffffff" stroke="#162b48" stroke-width="2"/>
+                        <circle cx="215" cy="110" r="39" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+                        <path d="M215 80 L220 95 H235 L222 105 L227 120 L215 110 L203 120 L208 105 L195 95 H210 Z" fill="#486581"/>
+                        <text x="215" y="138" font-family="Georgia, serif" font-size="9" fill="#162b48" text-anchor="middle" font-weight="bold" letter-spacing="1">VERIFIED</text>
+                    </svg>
+                    <div class="side-illustration-caption">
+                        <strong>Protocol Compliance:</strong> All deployed personnel work within internal standard operating procedures and documentation benchmarks.
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section class="cta-section" id="contact">
             <div class="cta-box">
                 <div>
-                    <h2>Discuss Practice Requirements</h2>
-                    <p>Contact our administrative office to evaluate your facility's staffing or back-office operational needs.</p>
+                    <h2>Discuss Operational Requirements</h2>
+                    <p>Reach out to discuss staffing coverage, practice leadership, or MSO coordination.</p>
                 </div>
                 <div>
                     <a href="mailto:info@newhorizonm.com" class="btn btn-primary">info@newhorizonm.com</a>
@@ -512,7 +660,11 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 New Horizon Medical LLC. All rights reserved. | Non-Clinical Administrative Services.</p>
+        <div class="footer-inner">
+            <span>&copy; 2026 New Horizon Medical LLC. All rights reserved.</span>
+            <span>Non-Clinical Healthcare Management &amp; Administrative Support</span>
+        </div>
     </footer>
+
 </body>
 </html>
